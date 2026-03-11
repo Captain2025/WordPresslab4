@@ -1,0 +1,118 @@
+/* =====================================================
+   USM Notes — стили для отображения списка заметок
+   ===================================================== */
+
+/* Обёртка списка */
+.usm-notes-list {
+    margin: 20px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif;
+}
+
+.usm-notes-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Карточка заметки */
+.usm-note-item {
+    background: #fff;
+    border-radius: 8px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid #999;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    position: relative;
+}
+
+.usm-note-item:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+    transform: translateY(-2px);
+}
+
+/* Цвет левой полосы по приоритету */
+.usm-note-item.usm-priority-high   { border-left-color: #e74c3c; }
+.usm-note-item.usm-priority-medium { border-left-color: #f39c12; }
+.usm-note-item.usm-priority-low    { border-left-color: #27ae60; }
+.usm-note-item.usm-priority-default{ border-left-color: #95a5a6; }
+
+/* Заголовок заметки */
+.usm-note-title {
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.usm-note-title a {
+    color: #2c3e50;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.usm-note-title a:hover {
+    color: #3498db;
+    text-decoration: underline;
+}
+
+/* Мета-информация (приоритет + дата) */
+.usm-note-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+    color: #555;
+}
+
+.usm-note-priority,
+.usm-note-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f4f6f8;
+    border-radius: 4px;
+    padding: 3px 8px;
+}
+
+.usm-note-priority strong,
+.usm-note-date strong {
+    color: #2c3e50;
+}
+
+/* Цвет бейджа приоритета */
+.usm-priority-high   .usm-note-priority { background: #fdecea; color: #c0392b; }
+.usm-priority-medium .usm-note-priority { background: #fef6e4; color: #d35400; }
+.usm-priority-low    .usm-note-priority { background: #eafaf1; color: #1e8449; }
+
+/* Краткое описание */
+.usm-note-excerpt {
+    font-size: 0.88rem;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.usm-note-excerpt p {
+    margin: 0;
+}
+
+/* Сообщение "Заметки отсутствуют" */
+.usm-notes-empty {
+    background: #f4f6f8;
+    border: 1px solid #dde1e7;
+    border-radius: 8px;
+    padding: 20px;
+    color: #555;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 600px) {
+    .usm-notes-list ul {
+        grid-template-columns: 1fr;
+    }
+}
